@@ -66,8 +66,8 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 .tree-heading{position:relative;z-index:3;margin:0 0 8px;flex:0 0 auto}
 .tree-heading h2{font-size:clamp(28px,5vw,46px);color:#a65c70}
 .tree-heading p{font-size:12px;color:#aa8280;letter-spacing:1px}
-.birthday-cat{position:relative;width:min(78vw,360px);height:clamp(230px,36vh,300px);margin:8px auto 4px;flex:0 0 auto;display:grid;place-items:center}
-.birthday-cat img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #a85a6a22)}
+.birthday-bear{position:relative;width:min(78vw,360px);height:clamp(230px,36vh,300px);margin:8px auto 4px;flex:0 0 auto;display:grid;place-items:center}
+.birthday-bear svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 18px #a85a6a22)}
 .tree-caption{margin:0 0 10px;font-family:'Parisienne',cursive;font-size:clamp(21px,3.5vw,30px);line-height:1.1;color:#bd6a7c;flex:0 0 auto}
 .tree-tag{position:relative;top:auto;left:auto;transform:none;z-index:4;display:inline-block;margin:2px auto 8px;background:#fffaf2ef;border:1px solid #efd6cd;border-radius:5px;padding:9px 14px;box-shadow:0 6px 16px #85515b18;font:italic 11px 'Playfair Display',serif;color:#80636a;white-space:normal;max-width:min(88vw,360px)}
 #reasons{justify-content:flex-start;padding-top:7vh}
@@ -106,7 +106,7 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 #confetti{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}
 .conf{position:absolute;top:-20px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
-@media(max-width:650px){.tree-slide{padding:3vh 12px 76px;gap:0}.tree-heading{margin-bottom:0}.tree-heading h2{font-size:clamp(27px,7vw,38px)}.tree-heading p{margin:5px 0 0}.tree-tag{margin:0 auto 5px;padding:8px 12px;font-size:10px}.birthday-cat{width:min(82vw,340px);height:clamp(220px,34vh,285px)}.tree-caption{margin:0 0 8px;font-size:24px}#polaroids{padding:5vh 12px 76px;justify-content:flex-start}.photo-heading{margin-bottom:4px}.photo-string{width:100%;max-height:55vh;grid-template-rows:repeat(2,max-content);grid-auto-columns:clamp(105px,27vw,138px);column-gap:12px;row-gap:15px;padding:30px 10px 16px}.polaroid{width:100%;padding:7px 7px 23px}.polaroid figcaption{font-size:12px}.photo-actions{margin-top:8px}.slide{padding-left:18px;padding-right:18px}.tree-slide{padding-top:4vh}.tree-tag{top:50%;font-size:10px}.reason-grid{grid-template-columns:repeat(2,minmax(115px,1fr));gap:10px;width:min(420px,92vw)}.photo-string{gap:12px;padding-top:32px}.polaroid{width:clamp(105px,27vw,145px)}#polaroids{padding-top:5vh}.reason{min-height:102px;font-size:13px;padding:14px 9px}.reason-title{margin-bottom:16px}#reasons{padding-top:5vh}.tree-caption{margin-top:-20px}.tree-heading p{font-size:10px}}
+@media(max-width:650px){.tree-slide{padding:3vh 12px 76px;gap:0}.tree-heading{margin-bottom:0}.tree-heading h2{font-size:clamp(27px,7vw,38px)}.tree-heading p{margin:5px 0 0}.tree-tag{margin:0 auto 5px;padding:8px 12px;font-size:10px}.birthday-bear{width:min(82vw,340px);height:clamp(220px,34vh,285px)}.tree-caption{margin:0 0 8px;font-size:24px}#polaroids{padding:5vh 12px 76px;justify-content:flex-start}.photo-heading{margin-bottom:4px}.photo-string{width:100%;max-height:55vh;grid-template-rows:repeat(2,max-content);grid-auto-columns:clamp(105px,27vw,138px);column-gap:12px;row-gap:15px;padding:30px 10px 16px}.polaroid{width:100%;padding:7px 7px 23px}.polaroid figcaption{font-size:12px}.photo-actions{margin-top:8px}.slide{padding-left:18px;padding-right:18px}.tree-slide{padding-top:4vh}.tree-tag{top:50%;font-size:10px}.reason-grid{grid-template-columns:repeat(2,minmax(115px,1fr));gap:10px;width:min(420px,92vw)}.photo-string{gap:12px;padding-top:32px}.polaroid{width:clamp(105px,27vw,145px)}#polaroids{padding-top:5vh}.reason{min-height:102px;font-size:13px;padding:14px 9px}.reason-title{margin-bottom:16px}#reasons{padding-top:5vh}.tree-caption{margin-top:-20px}.tree-heading p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -121,9 +121,29 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 <div class="kicker">today is all about you</div><h1>Happy<br>Birthday</h1><div class="birthday-name" id="birthdayName" contenteditable="true" spellcheck="false" aria-label="Edit birthday name">For someone special ♡</div><p class="lede">May your day be as beautiful, warm, and unforgettable as you are.</p><button class="soft" onclick="go(2)">a little something for you ↓</button>
 </section>
 <section class="slide tree-slide" id="treeSlide">
-<div class="tree-heading"><div class="kicker">a little celebration made just for you</div><h2>Make a wish! ♡</h2><p>a tiny birthday guest came to celebrate</p></div>
-<div class="birthday-cat"><img src="https://media1.tenor.com/m/V6Ho9HvRN3wAAAAd/happy-birthday-birthday-cat.gif" alt="Cute 2D cat wearing a birthday hat, animated"></div>
-<div class="tree-tag">the birthday kitty says: you are loved ♡</div><div class="tree-caption">sending you purrs, wishes and lots of love</div>
+<div class="tree-heading"><div class="kicker">a little celebration made just for you</div><h2>Make a wish! ♡</h2><p>a little hug, made just for your special day</p></div>
+<div class="birthday-bear" role="img" aria-label="A cute pastel teddy bear holding a pink heart">
+<svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<ellipse cx="170" cy="268" rx="102" ry="13" fill="#c98b9270"/>
+<path d="M105 75C83 29 40 46 51 91c5 21 25 30 48 24M235 75c22-46 65-29 54 16-5 21-25 30-48 24" fill="#c98b75" stroke="#9e6c61" stroke-width="4"/>
+<path d="M112 194c-16 14-23 38-15 56 8 18 35 19 48 4l25-28 25 28c13 15 40 14 48-4 8-18 1-42-15-56" fill="#dca78d" stroke="#9e6c61" stroke-width="4"/>
+<ellipse cx="170" cy="177" rx="83" ry="85" fill="#e8b99e" stroke="#9e6c61" stroke-width="4"/>
+<ellipse cx="93" cy="174" rx="25" ry="34" transform="rotate(-25 93 174)" fill="#e8b99e" stroke="#9e6c61" stroke-width="4"/>
+<ellipse cx="247" cy="174" rx="25" ry="34" transform="rotate(25 247 174)" fill="#e8b99e" stroke="#9e6c61" stroke-width="4"/>
+<circle cx="170" cy="105" r="76" fill="#e8b99e" stroke="#9e6c61" stroke-width="4"/>
+<circle cx="112" cy="48" r="24" fill="#e8b99e" stroke="#9e6c61" stroke-width="4"/><circle cx="228" cy="48" r="24" fill="#e8b99e" stroke="#9e6c61" stroke-width="4"/>
+<circle cx="112" cy="48" r="11" fill="#d58f8b"/><circle cx="228" cy="48" r="11" fill="#d58f8b"/>
+<ellipse cx="170" cy="126" rx="39" ry="29" fill="#f8dfcf"/>
+<ellipse cx="145" cy="100" rx="5" ry="7" fill="#513c3b"/><ellipse cx="195" cy="100" rx="5" ry="7" fill="#513c3b"/>
+<ellipse cx="126" cy="119" rx="11" ry="6" fill="#e98e98" opacity=".65"/><ellipse cx="214" cy="119" rx="11" ry="6" fill="#e98e98" opacity=".65"/>
+<path d="M163 119q7-8 14 0q-1 10-7 10q-6 0-7-10" fill="#80504e"/><path d="M170 129q-7 10-14 2m14-2q7 10 14 2" fill="none" stroke="#80504e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M105 172q-30 17-8 43q13 13 32 0M235 172q30 17 8 43q-13 13-32 0" fill="#e8b99e" stroke="#9e6c61" stroke-width="4" stroke-linecap="round"/>
+<path d="M170 161c-26-25-58 12 0 48c58-36 26-73 0-48" fill="#e97894" stroke="#c65c78" stroke-width="3"/>
+<path d="M170 168v30" stroke="#f9c2ce" stroke-width="3" stroke-linecap="round"/>
+<path d="M72 70l-8-17-8 17-17 8 17 8 8 17 8-17 17-8zM267 110l-5-11-5 11-11 5 11 5 5 11 5-11 11-5z" fill="#f0b95f" opacity=".9"/>
+<path d="M170 14l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#e98ba1"/>
+</svg></div>
+<div class="tree-tag">a little reminder that you are so loved ♡</div><div class="tree-caption">sending you the warmest hugs and sweetest wishes</div>
 <button class="soft" onclick="go(3)">see our little memories ↓</button>
 </section>
 <section class="slide" id="polaroids">
