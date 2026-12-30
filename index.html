@@ -66,16 +66,8 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 .tree-heading{position:relative;z-index:3;margin:0 0 8px;flex:0 0 auto}
 .tree-heading h2{font-size:clamp(28px,5vw,46px);color:#a65c70}
 .tree-heading p{font-size:12px;color:#aa8280;letter-spacing:1px}
-.birthday-cake{position:relative;width:min(76vw,390px);height:clamp(245px,39vh,330px);margin:8px auto 4px;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center}
-.cake-plate{position:absolute;bottom:9px;width:92%;height:24px;border-radius:50%;background:linear-gradient(180deg,#fffdf8,#e9c9c5);box-shadow:0 8px 16px #9e657022}
-.cake-bottom{position:absolute;bottom:28px;width:74%;height:94px;border-radius:15px 15px 22px 22px;background:linear-gradient(90deg,#e9829b,#ffd0c9 48%,#e9829b);border:3px solid #fff1e9;box-shadow:inset 0 -12px 0 #d96e8b,0 8px 16px #a85a6a22}
-.cake-top{position:absolute;bottom:112px;width:74%;height:35px;border-radius:50%;background:#fff1e9;border:3px solid #f5c2c2;box-shadow:inset 0 -7px 0 #f3a7b6}
-.cake-icing{position:absolute;bottom:102px;width:74%;height:28px;border-radius:0 0 18px 18px;background:#fff1e9;clip-path:polygon(0 0,100% 0,100% 35%,92% 100%,82% 35%,70% 100%,58% 35%,46% 100%,34% 35%,22% 100%,10% 35%,0 100%)}
-.cake-sprinkles{position:absolute;bottom:55px;left:19%;width:62%;height:48px;background:radial-gradient(ellipse at 12% 28%,#fff4d2 0 3px,transparent 4px),radial-gradient(ellipse at 34% 68%,#b95b7b 0 3px,transparent 4px),radial-gradient(ellipse at 56% 22%,#fff4d2 0 3px,transparent 4px),radial-gradient(ellipse at 79% 62%,#b95b7b 0 3px,transparent 4px),radial-gradient(ellipse at 92% 18%,#fff4d2 0 3px,transparent 4px)}
-.cake-candle{position:absolute;bottom:145px;left:50%;width:13px;height:52px;transform:translateX(-50%);border-radius:5px;background:repeating-linear-gradient(135deg,#fff5df 0 7px,#e77b99 7px 13px);box-shadow:0 2px 5px #9b586633}
-.cake-flame{position:absolute;bottom:198px;left:50%;width:17px;height:24px;transform:translateX(-50%);border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 65%,#fff8c9 0 25%,#ffbd62 55%,#f18a62 100%);box-shadow:0 0 14px #ffbd6280}
-.cake-cherry{position:absolute;bottom:129px;left:calc(50% + 62px);width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffb4ba,#c94e72 70%);box-shadow:0 2px 3px #9e4d6322}
-.cake-heart{position:absolute;bottom:127px;left:calc(50% - 76px);font-size:25px;color:#d96587}
+.birthday-cat{position:relative;width:min(78vw,360px);height:clamp(230px,36vh,300px);margin:8px auto 4px;flex:0 0 auto;display:grid;place-items:center}
+.birthday-cat img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #a85a6a22)}
 .tree-caption{margin:0 0 10px;font-family:'Parisienne',cursive;font-size:clamp(21px,3.5vw,30px);line-height:1.1;color:#bd6a7c;flex:0 0 auto}
 .tree-tag{position:relative;top:auto;left:auto;transform:none;z-index:4;display:inline-block;margin:2px auto 8px;background:#fffaf2ef;border:1px solid #efd6cd;border-radius:5px;padding:9px 14px;box-shadow:0 6px 16px #85515b18;font:italic 11px 'Playfair Display',serif;color:#80636a;white-space:normal;max-width:min(88vw,360px)}
 #reasons{justify-content:flex-start;padding-top:7vh}
@@ -129,11 +121,9 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 <div class="kicker">today is all about you</div><h1>Happy<br>Birthday</h1><div class="birthday-name" id="birthdayName" contenteditable="true" spellcheck="false" aria-label="Edit birthday name">For someone special ♡</div><p class="lede">May your day be as beautiful, warm, and unforgettable as you are.</p><button class="soft" onclick="go(2)">a little something for you ↓</button>
 </section>
 <section class="slide tree-slide" id="treeSlide">
-<div class="tree-heading"><div class="kicker">a little celebration made just for you</div><h2>Make a wish! ♡</h2><p>today deserves an extra-sweet treat</p></div>
-<div class="birthday-cake" role="img" aria-label="A cute pink birthday cake with frosting, sprinkles and a candle">
-<div class="cake-flame"></div><div class="cake-candle"></div><div class="cake-top"></div><div class="cake-icing"></div><div class="cake-bottom"></div><div class="cake-sprinkles"></div><div class="cake-cherry"></div><div class="cake-heart">♥</div><div class="cake-plate"></div>
-</div>
-<div class="tree-tag">one candle, a million wishes ♡</div><div class="tree-caption">hope your day is sprinkled with magic</div>
+<div class="tree-heading"><div class="kicker">a little celebration made just for you</div><h2>Make a wish! ♡</h2><p>a tiny birthday guest came to celebrate</p></div>
+<div class="birthday-cat"><img src="https://media.tenor.com/8k3nV4xYqYAAAAAC/cat-birthday.gif" alt="Cute 2D cat wearing a birthday hat, animated"></div>
+<div class="tree-tag">the birthday kitty says: you are loved ♡</div><div class="tree-caption">sending you purrs, wishes and lots of love</div>
 <button class="soft" onclick="go(3)">see our little memories ↓</button>
 </section>
 <section class="slide" id="polaroids">
