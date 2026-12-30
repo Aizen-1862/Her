@@ -32,11 +32,11 @@ input[type=file]{display:none}.caption{width:100%;border:1px solid #efd8ce;backg
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const URL='https://macsqcheuszjsgubtctf.supabase.co';
+const SUPABASE_URL='https://macsqcheuszjsgubtctf.supabase.co';
 const KEY='sb_publishable_Di2jSAvX-Azfx8eRdySPXg_95uCzcbz';
-const client=window.supabase.createClient(URL,KEY);
+const client=window.supabase.createClient(SUPABASE_URL,KEY);
 const picker=document.getElementById('photos'),button=document.getElementById('upload'),status=document.getElementById('status'),preview=document.getElementById('preview');
-picker.addEventListener('change',()=>{const files=[...picker.files];preview.innerHTML='';files.forEach(file=>{const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Selected photo preview';preview.append(img)});button.disabled=!files.length;status.textContent=files.length?files.length+' photo(s) selected. Ready to upload.':'Select your photos to begin.'});
+picker.addEventListener('change',()=>{const files=[...picker.files];preview.innerHTML='';files.forEach(file=>{const img=document.createElement('img');img.src=window.URL.createObjectURL(file);img.alt='Selected photo preview';preview.append(img)});button.disabled=!files.length;status.textContent=files.length?files.length+' photo(s) selected. Ready to upload.':'Select your photos to begin.'});
 button.addEventListener('click',async()=>{const files=[...picker.files];if(!files.length)return;button.disabled=true;status.textContent='Uploading your memories…';let done=0;const caption=document.getElementById('caption').value.trim();try{for(const file of files){if(file.size>5*1024*1024)throw new Error(file.name+' is larger than 5 MB.');if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error(file.name+' is not a supported image.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const safe=(caption||file.name.replace(/\.[^.]+$/,'')).normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32)||'memory';const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safe+'.'+ext;const {error}=await client.storage.from('her-photos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;done++}status.textContent='Lovely! '+done+' photo(s) uploaded. Open HER and refresh the Polaroid slide. ♡';picker.value='';preview.innerHTML='';}catch(error){status.textContent='Upload stopped: '+error.message+' ('+done+' uploaded so far).';}finally{button.disabled=false}});
 </script>
 </body>
