@@ -26,10 +26,23 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 .tiny{background:#f0b954;color:#6d4b38;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:1px;box-shadow:0 5px 13px #bb864333}
 .tiny:hover{transform:translateY(-2px)}
 #intro{background:radial-gradient(circle at 50% 45%,#fffdf6 0,#fce9e1 42%,#f5d1ca 100%)}
-.big-heart{width:clamp(105px,18vw,170px);height:clamp(105px,18vw,170px);display:grid;place-items:center;margin:0 auto 30px;position:relative;animation:heartBeat 2.2s ease-in-out infinite;filter:drop-shadow(0 12px 25px #e26b8a66)}
-.big-heart:before{content:'♥';font-size:clamp(110px,20vw,190px);line-height:1;background:linear-gradient(145deg,#ff9eae 4%,#e85c86 52%,#bd3c6d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 16px #d94e7850}
-.big-heart:after{content:'';position:absolute;inset:20%;border-radius:50%;background:#fff5;filter:blur(14px)}
-@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.09)}23%{transform:scale(1)}35%{transform:scale(1.05)}48%{transform:scale(1)}}
+.gift-wrap{width:190px;height:190px;margin:0 auto 8px;position:relative;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 16px 22px #b95a7540);animation:giftFloat 3.4s ease-in-out infinite}
+.gift-box{position:relative;width:126px;height:112px;margin-top:38px}
+.gift-base{position:absolute;left:0;bottom:0;width:126px;height:83px;border-radius:5px 5px 13px 13px;background:linear-gradient(110deg,#ed3978,#fa6d9a 55%,#d91e68);border:1px solid #d92e6c;box-shadow:inset 0 5px 8px #fff4}
+.gift-base:before{content:'';position:absolute;left:51px;top:0;width:24px;height:100%;background:linear-gradient(90deg,#ffd4a2,#fff0c9,#f2ae72)}
+.gift-lid{position:absolute;left:-9px;top:10px;width:144px;height:29px;border-radius:6px;background:linear-gradient(110deg,#f23c7b,#ff8cab 55%,#d92a6c);border:1px solid #d92e6c;z-index:3;transform-origin:10% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gift-lid:after{content:'';position:absolute;left:58px;top:0;width:25px;height:100%;background:linear-gradient(90deg,#ffd4a2,#fff0c9,#f2ae72)}
+.gift-bow{position:absolute;z-index:5;top:-24px;left:48px;width:32px;height:25px;transition:transform .8s,opacity .5s}
+.gift-bow:before,.gift-bow:after{content:'';position:absolute;width:30px;height:22px;border:7px solid #bd145b;border-radius:80% 80% 65% 65%;background:linear-gradient(145deg,#ff91b4,#e52d73)}
+.gift-bow:before{right:18px;transform:rotate(25deg)}.gift-bow:after{left:18px;transform:rotate(-25deg)}
+.gift-knot{position:absolute;z-index:6;top:-11px;left:59px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe4a4,#e7a23d 70%);box-shadow:0 2px 4px #8e3e4c66}
+.gift-hint{font-size:9px;letter-spacing:2px;color:#b47c80;margin-top:14px}
+.gift-wrap.open .gift-lid{transform:translate(-18px,-78px) rotate(-24deg)}
+.gift-wrap.open .gift-bow{transform:translate(15px,-100px) rotate(25deg);opacity:0}
+.gift-wrap.open .gift-base{animation:giftPop .7s ease}
+@keyframes giftFloat{50%{transform:translateY(-8px)}}@keyframes giftPop{50%{transform:scale(1.06)}}
+.gift-spark{position:absolute;color:#e7a84f;font-size:17px;animation:giftSpark 2s infinite}
+@keyframes giftSpark{50%{opacity:.25;transform:scale(.7) rotate(35deg)}}
 #titleSlide{background:radial-gradient(ellipse at 50% 35%,#f67fa5 0,#df477c 46%,#a92761 100%)}
 #titleSlide:before{content:'';position:absolute;inset:12px;border:1px solid #ffd9e355;pointer-events:none}
 #titleSlide .kicker{color:#ffe3e8}#titleSlide .lede{color:#ffe3e9}
@@ -89,8 +102,8 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 <body>
 <main id="scene"><div id="glow"></div><canvas id="dust"></canvas><div id="confetti"></div>
 <section class="slide active" id="intro">
-<div class="big-heart" aria-hidden="true"></div><div class="kicker">a little surprise is waiting</div>
-<p class="lede">Something lovely has been made just for you.</p><button class="primary" onclick="go(1)">tap the heart ♡</button>
+<div class="gift-wrap" id="gift" onclick="openGift()" role="button" tabindex="0" aria-label="Open birthday gift"><span class="gift-spark" style="top:8px;left:8px">✦</span><span class="gift-spark" style="right:3px;top:35px;animation-delay:-1s">✧</span><div class="gift-box"><div class="gift-base"></div><div class="gift-lid"></div><div class="gift-bow"></div><div class="gift-knot"></div></div></div><div class="gift-hint">TAP THE GIFT TO OPEN</div><div class="kicker" style="margin-top:24px">a little surprise is waiting</div>
+<p class="lede">Something lovely has been made just for you.</p><button class="primary" onclick="openGift()">open your gift ♡</button>
 </section>
 <section class="slide" id="titleSlide">
 <span class="title-spark" style="top:16%;left:16%">✦</span><span class="title-spark" style="top:27%;right:17%;animation-delay:-1s">✧</span><span class="title-spark" style="bottom:22%;left:23%;animation-delay:-2s">✦</span><span class="title-spark" style="bottom:18%;right:20%">♡</span>
@@ -106,8 +119,8 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 <radialGradient id="lightHeart" cx="25%" cy="20%"><stop stop-color="#fff5f0"/><stop offset=".45" stop-color="#ffc1ce"/><stop offset="1" stop-color="#ec6d91"/></radialGradient>
 <filter id="heartShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur"/><feOffset dy="2" result="off"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<path class="tree-base" d="M305 520 C310 448 321 402 311 345 C300 292 312 254 320 228 C331 273 349 309 337 366 C326 430 352 477 360 520" stroke="url(#wood)"/>
-<path class="tree-branch" d="M318 355 C270 308 220 273 183 232 M329 325 C380 280 420 243 456 207 M312 400 C266 375 226 359 188 350 M338 389 C384 353 415 337 456 326"/>
+<path class="tree-base" d="M305 520 C317 470 298 423 309 380 C320 337 310 292 320 248 C330 292 346 330 336 378 C326 426 348 475 360 520" stroke="url(#wood)"/>
+<path class="tree-branch" d="M315 390 C274 347 241 308 210 270 M319 350 C275 306 255 272 251 235 M329 350 C372 310 404 275 431 238 M335 385 C380 355 416 347 454 342 M311 423 C269 395 235 388 198 390"/>
 <g id="canopy"></g>
 <path d="M155 520 Q320 493 485 520" fill="none" stroke="#d89a91" stroke-width="2" opacity=".55"/>
 </svg>
@@ -144,8 +157,17 @@ ids.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(
 function go(n){index=Math.max(0,Math.min(ids.length-1,n));ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===index));[...progress.children].forEach((d,i)=>d.classList.toggle('active',i===index));document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / 05';document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===ids.length-1;if(index===2)growTree();if(index===4)burst(12)}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1);if(e.key==='Escape')closeLetter()});
 function heartPath(x,y,s){return 'M '+x+' '+(y+s*.28)+' C '+(x-s*.7)+' '+(y-s*.2)+' '+(x-s*.58)+' '+(y-s*.72)+' '+x+' '+(y-s*.32)+' C '+(x+s*.58)+' '+(y-s*.72)+' '+(x+s*.7)+' '+(y-s*.2)+' '+x+' '+(y+s*.28)+' Z'}
-function buildTree(){const g=document.getElementById('canopy');const ns='http://www.w3.org/2000/svg';let seed=19;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};for(let i=0;i<265;i++){const t=rand()*Math.PI*2;let x=320+205*Math.pow(Math.sin(t),3);let y=194-(130*Math.cos(t)-52*Math.cos(2*t)-24*Math.cos(3*t)-12*Math.cos(4*t));x+=(rand()-.5)*32;y+=(rand()-.5)*28;if(y>290)continue;const s=8+rand()*12;const p=document.createElementNS(ns,'path');p.setAttribute('d',heartPath(x,y,s));p.setAttribute('fill',['url(#pinkHeart)','url(#peachHeart)','url(#lightHeart)'][Math.floor(rand()*3)]);p.setAttribute('filter','url(#heartShadow)');p.setAttribute('class','canopy-heart');p.style.animationDelay=(rand()*.9)+'s';p.style.transformBox='fill-box';p.style.transformOrigin='center';g.appendChild(p)}}
-let treeBuilt=false;function growTree(){if(treeBuilt)return;treeBuilt=true;buildTree()}
+function buildTree(){
+const g=document.getElementById('canopy'),ns='http://www.w3.org/2000/svg';let seed=2026;
+const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+function insideHeart(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
+const pts=[];let tries=0;
+while(pts.length<520&&tries<20000){tries++;const x=rand()*2.55-1.275,y=rand()*2.15-0.88;if(insideHeart(x,y))pts.push({x,y})}
+pts.sort((a,b)=>a.y-b.y);
+pts.forEach((p,i)=>{const x=320+p.x*150,y=210-p.y*142,s=5.4+rand()*6.8;const el=document.createElementNS(ns,'path');el.setAttribute('d',heartPath(x,y,s));el.setAttribute('fill',['url(#pinkHeart)','url(#peachHeart)','url(#lightHeart)'][Math.floor(rand()*3)]);el.setAttribute('filter','url(#heartShadow)');el.setAttribute('class','canopy-heart');el.style.animationDelay=(Math.min(.9,i/520*.9)+rand()*.12)+'s';el.style.opacity=String(.88+rand()*.12);g.appendChild(el)});
+}let treeBuilt=false;function growTree(){if(treeBuilt)return;treeBuilt=true;buildTree()}
+let giftOpened=false;function openGift(){if(giftOpened)return;giftOpened=true;document.getElementById('gift').classList.add('open');setTimeout(()=>{go(1);burst(26)},750)}
+document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 const more=['Your laugh is the kind that makes everyone else smile.','You notice the little things that matter.','You bring your own kind of magic everywhere.','You deserve all the good things coming your way.','You make memories feel like treasures.','You have a beautiful way of being you.'];
 let mi=0;function anotherReason(){const grid=document.getElementById('reasonGrid');const notes=[...grid.children];const next=more[mi++%more.length];const first=notes.shift();grid.appendChild(first);first.innerHTML='<div><small>a little more</small>'+next+'</div>';first.style.transform='rotate('+(Math.random()*4-2)+'deg)';}
 function openLetter(){document.getElementById('envelope').classList.add('open');document.getElementById('modal').classList.add('show')}function closeLetter(){document.getElementById('modal').classList.remove('show')}
