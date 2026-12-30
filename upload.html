@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8d9d0">
+<title>HER — Photo Studio ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Parisienne&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#fffaf3,#f9e3dc 55%,#f1c9c4);font-family:'DM Sans',sans-serif;color:#76585d;display:grid;place-items:center;padding:24px}
+.wrap{width:min(680px,100%);background:#fffaf4e8;border:1px solid #efd8ce;border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 70px #9d5f571c;text-align:center}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#b47c80}.script{font:clamp(34px,7vw,52px) 'Parisienne',cursive;color:#c45d7c;margin:12px 0 4px}p{font-size:13px;line-height:1.8;color:#98777a}
+.drop{margin:25px 0 14px;border:1px dashed #d9a6ae;border-radius:14px;padding:28px 18px;background:#fff6f0;cursor:pointer;transition:.2s}.drop:hover{background:#fff0ed;transform:translateY(-2px)}.drop strong{display:block;font:22px 'Playfair Display',serif;color:#a65f70;margin-bottom:7px}.drop small{color:#aa8585;font-size:11px}
+input[type=file]{display:none}.caption{width:100%;border:1px solid #efd8ce;background:#fffdf9;border-radius:999px;padding:13px 16px;color:#76585d;font:13px 'DM Sans',sans-serif;outline:none;margin:8px 0 14px}.caption:focus{border-color:#d77e98}
+.btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e77c98,#c84e79);color:white;padding:13px 23px;box-shadow:0 10px 24px #bb557233;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}
+.status{min-height:22px;font-size:12px;color:#a05d71;margin:14px 0}.back{display:inline-block;margin-top:14px;color:#b75b7b;text-decoration:none;font-size:12px}
+.preview{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}.preview img{width:82px;height:92px;object-fit:cover;border:6px solid white;border-bottom-width:17px;box-shadow:0 5px 13px #80594b25;transform:rotate(-2deg)}.preview img:nth-child(even){transform:rotate(2deg)}
+.note{font-size:10px;color:#b28d8b;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="kicker">HER · little memories studio</div>
+<h1 class="script">Add your favourite moments ♡</h1>
+<p>Choose the photos you want hanging on the Polaroid slide. They’ll appear on the HER birthday website after upload.</p>
+<label class="drop" for="photos"><strong>＋ Choose photos</strong><small>JPG, PNG, WEBP or GIF · up to 5 MB each · choose several at once</small></label>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<input class="caption" id="caption" type="text" maxlength="32" placeholder="Optional shared caption (e.g. our favourite days)">
+<button class="btn" id="upload" disabled>Upload memories ♡</button>
+<div class="status" id="status" role="status">Select your photos to begin.</div>
+<div class="preview" id="preview"></div>
+<a class="back" href="./">← Back to HER</a>
+<div class="note">This gallery is public because the birthday website is public. Only upload photos you’re comfortable sharing with anyone who has the website link.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL='https://macsqcheuszjsgubtctf.supabase.co';
+const KEY='sb_publishable_Di2jSAvX-Azfx8eRdySPXg_95uCzcbz';
+const client=window.supabase.createClient(URL,KEY);
+const picker=document.getElementById('photos'),button=document.getElementById('upload'),status=document.getElementById('status'),preview=document.getElementById('preview');
+picker.addEventListener('change',()=>{const files=[...picker.files];preview.innerHTML='';files.forEach(file=>{const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Selected photo preview';preview.append(img)});button.disabled=!files.length;status.textContent=files.length?files.length+' photo(s) selected. Ready to upload.':'Select your photos to begin.'});
+button.addEventListener('click',async()=>{const files=[...picker.files];if(!files.length)return;button.disabled=true;status.textContent='Uploading your memories…';let done=0;const caption=document.getElementById('caption').value.trim();try{for(const file of files){if(file.size>5*1024*1024)throw new Error(file.name+' is larger than 5 MB.');if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error(file.name+' is not a supported image.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const safe=(caption||file.name.replace(/\.[^.]+$/,'')).normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32)||'memory';const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safe+'.'+ext;const {error}=await client.storage.from('her-photos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;done++}status.textContent='Lovely! '+done+' photo(s) uploaded. Open HER and refresh the Polaroid slide. ♡';picker.value='';preview.innerHTML='';}catch(error){status.textContent='Upload stopped: '+error.message+' ('+done+' uploaded so far).';}finally{button.disabled=false}});
+</script>
+</body>
+</html>
