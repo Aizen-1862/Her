@@ -57,15 +57,23 @@ let selected=[];
 picker.addEventListener('change',()=>{selected=[...picker.files];preview.innerHTML='';selected.forEach((file,i)=>{const card=document.createElement('div');card.className='preview-card';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Selected photo '+(i+1);const input=document.createElement('input');input.type='text';input.maxLength=32;input.placeholder='Polaroid caption';input.value=file.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ').slice(0,32);input.dataset.index=i;card.append(img,input);preview.append(card)});uploadButton.disabled=!selected.length;status.textContent=selected.length?selected.length+' photo(s) selected. Add captions and upload.':'Select photos to begin.'});
 document.getElementById('clearAll').addEventListener('click',async()=>{
  const button=document.getElementById('clearAll');
- if(!window.confirm('Clear ALL uploaded photos, photo captions, and the saved birthday name? This cannot be undone.'))return;
- button.disabled=true;uploadButton.disabled=true;status.textContent='Clearing photos and saved names…';
+ if(!window.confirm('Permanently delete every uploaded photo, all captions, and the saved birthday name?'))return;
+ button.disabled=true;uploadButton.disabled=true;status.textContent='Clearing the gallery and saved name…';
  try{
-  const paths=[];let offset=0;
-  while(true){const {data,error}=await client.storage.from('her-photos').list('',{limit:1000,offset,sortBy:{column:'created_at',order:'asc'}});if(error)throw error;const batch=(data||[]).filter(f=>f.name&&!f.name.startsWith('.'));paths.push(...batch.map(f=>f.name));if(!data||data.length<1000)break;offset+=data.length;}
-  for(let i=0;i<paths.length;i+=100){const {error}=await client.storage.from('her-photos').remove(paths.slice(i,i+100));if(error)throw error;}
-  const {error}=await client.from('her_site_settings').upsert({id:'main',birthday_name:'',photo_captions:{},updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;
-  nameField.value='';picker.value='';selected=[];preview.innerHTML='';uploadButton.disabled=true;status.textContent='All photos, captions, and the saved birthday name have been cleared. ♡';nameStatus.textContent='Saved birthday name cleared.';
- }catch(e){status.textContent='Could not clear everything: '+e.message;}
+  const {error:settingsError}=await client.from('her_site_settings').upsert({id:'main',birthday_name:'',photo_captions:{},updated_at:new Date().toISOString()},{onConflict:'id'});
+  if(settingsError)throw new Error('Could not clear saved name/captions: '+settingsError.message);
+  let offset=0,removed=0;
+  while(true){
+   const {data,error}=await client.storage.from('her-photos').list('',{limit:100,offset,sortBy:{column:'created_at',order:'asc'}});
+   if(error)throw new Error('Could not read photo list: '+error.message);
+   const files=(data||[]).filter(f=>f.name&&!f.name.startsWith('.'));
+   if(files.length){const {data:deleted,error:deleteError}=await client.storage.from('her-photos').remove(files.map(f=>f.name));if(deleteError)throw new Error('Photo deletion failed: '+deleteError.message);removed+=(deleted||[]).length;}
+   if(!data||data.length<100)break;
+   offset+=data.length;
+  }
+  nameField.value='';picker.value='';selected=[];preview.innerHTML='';uploadButton.disabled=true;
+  status.textContent='Cleared saved name and captions, and deleted '+removed+' photo(s). Refresh HER. ♡';nameStatus.textContent='Saved birthday name cleared.';
+ }catch(e){status.textContent='Clear incomplete: '+e.message+' Please retry.';}
  finally{button.disabled=false;uploadButton.disabled=!selected.length;}
 });
 uploadButton.addEventListener('click',async()=>{if(!selected.length)return;uploadButton.disabled=true;status.textContent='Uploading your memories…';let done=0;const captions={};try{for(let i=0;i<selected.length;i++){const file=selected[i];if(file.size>5*1024*1024)throw new Error(file.name+' is larger than 5 MB.');if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error(file.name+' is not a supported image.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-memory.'+ext;const {error}=await client.storage.from('her-photos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;const caption=preview.querySelector('input[data-index="'+i+'"]').value.trim();captions[path]=caption||'a lovely memory';done++}const {data:old}=await client.from('her_site_settings').select('photo_captions').eq('id','main').maybeSingle();const merged={...(old?.photo_captions||{}),...captions};const {error:saveError}=await client.from('her_site_settings').upsert({id:'main',photo_captions:merged,updated_at:new Date().toISOString()},{onConflict:'id'});if(saveError)throw saveError;status.textContent=done+' photo(s) uploaded with captions. Refresh the Polaroid slide on HER. ♡';picker.value='';preview.innerHTML='';selected=[];}catch(e){status.textContent='Upload stopped: '+e.message+' ('+done+' uploaded so far).'}finally{uploadButton.disabled=!selected.length}});
