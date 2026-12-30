@@ -46,6 +46,20 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 #titleSlide{background:radial-gradient(ellipse at 50% 35%,#f67fa5 0,#df477c 46%,#a92761 100%)}
 #titleSlide:before{content:'';position:absolute;inset:12px;border:1px solid #ffd9e355;pointer-events:none}
 #titleSlide .kicker{color:#ffe3e8}#titleSlide .lede{color:#ffe3e9}
+.birthday-name{display:block;margin:2px 0 22px;padding:8px 18px;min-width:190px;max-width:80vw;border:1px solid #ffe0e8aa;border-radius:999px;background:#ffffff18;color:#fff4f5;font:italic 19px 'Parisienne',cursive;text-align:center;outline:none}.birthday-name:focus{background:#ffffff28;border-color:#fff}
+#polaroids{background:radial-gradient(ellipse at 50% 35%,#fff9f0 0,#f9e4dc 56%,#f0cbc5 100%);justify-content:flex-start;padding-top:7vh}
+.photo-heading{margin-bottom:24px}.photo-heading h2{font-size:clamp(32px,6vw,54px);margin:10px 0}.photo-heading p{font-size:12px;color:#a47b7d;letter-spacing:1px}
+.photo-string{position:relative;width:min(900px,95vw);min-height:340px;display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,2.2vw,22px);flex-wrap:wrap;padding:35px 8px 15px}
+.photo-string:before{content:'';position:absolute;left:2%;right:2%;top:24px;height:2px;background:#a77c6a;transform:rotate(-1.3deg);box-shadow:0 2px 2px #fff8}
+.polaroid{position:relative;width:clamp(118px,17vw,164px);padding:9px 9px 30px;background:#fffdf8;box-shadow:0 9px 20px #82564a28;border:1px solid #f0e6da;transform:rotate(var(--tilt));animation:photoSway 5s ease-in-out infinite;transform-origin:top center}
+.polaroid:nth-child(even){animation-delay:-2.4s}.polaroid:before{content:'';position:absolute;top:-18px;left:50%;height:27px;width:1px;background:#9a7968;transform:translateX(-50%)}
+.polaroid:after{content:'♡';position:absolute;top:-28px;left:calc(50% - 8px);font-size:16px;color:#c86d83}
+.polaroid img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;background:#f3e6df}
+.polaroid figcaption{padding-top:9px;font:14px 'Parisienne',cursive;color:#a66b77}
+@keyframes photoSway{0%,100%{translate:0 0}50%{translate:0 5px}}
+.photo-empty{width:min(440px,90vw);padding:22px;background:#fffaf2cc;border:1px dashed #d8aab0;border-radius:8px;color:#9b7378;font-size:13px;line-height:1.7}
+.photo-empty a{color:#c04f78;font-weight:600;text-decoration:none}
+.photo-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .title-spark{position:absolute;color:#ffe9d7;font-size:20px;opacity:.7;animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(30deg)}}
 .tree-slide{justify-content:flex-start;padding-top:6vh}
@@ -95,7 +109,7 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 #confetti{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}
 .conf{position:absolute;top:-20px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
-@media(max-width:650px){.slide{padding-left:18px;padding-right:18px}.tree-slide{padding-top:4vh}.tree-tag{top:50%;font-size:10px}.reason-grid{grid-template-columns:repeat(2,minmax(115px,1fr));gap:10px;width:min(420px,92vw)}.reason{min-height:102px;font-size:13px;padding:14px 9px}.reason-title{margin-bottom:16px}#reasons{padding-top:5vh}.tree-caption{margin-top:-20px}.tree-heading p{font-size:10px}}
+@media(max-width:650px){.slide{padding-left:18px;padding-right:18px}.tree-slide{padding-top:4vh}.tree-tag{top:50%;font-size:10px}.reason-grid{grid-template-columns:repeat(2,minmax(115px,1fr));gap:10px;width:min(420px,92vw)}.photo-string{gap:12px;padding-top:32px}.polaroid{width:clamp(105px,27vw,145px)}#polaroids{padding-top:5vh}.reason{min-height:102px;font-size:13px;padding:14px 9px}.reason-title{margin-bottom:16px}#reasons{padding-top:5vh}.tree-caption{margin-top:-20px}.tree-heading p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -107,7 +121,7 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 </section>
 <section class="slide" id="titleSlide">
 <span class="title-spark" style="top:16%;left:16%">✦</span><span class="title-spark" style="top:27%;right:17%;animation-delay:-1s">✧</span><span class="title-spark" style="bottom:22%;left:23%;animation-delay:-2s">✦</span><span class="title-spark" style="bottom:18%;right:20%">♡</span>
-<div class="kicker">today is all about you</div><h1>Happy<br>Birthday</h1><p class="lede">May your day be as beautiful, warm, and unforgettable as you are.</p><button class="soft" onclick="go(2)">a little something for you ↓</button>
+<div class="kicker">today is all about you</div><h1>Happy<br>Birthday</h1><div class="birthday-name" id="birthdayName" contenteditable="true" spellcheck="false" aria-label="Edit birthday name">For someone special ♡</div><p class="lede">May your day be as beautiful, warm, and unforgettable as you are.</p><button class="soft" onclick="go(2)">a little something for you ↓</button>
 </section>
 <section class="slide tree-slide" id="treeSlide">
 <div class="tree-heading"><div class="kicker">grown from a thousand little wishes</div><h2>A heart full of love</h2><p>every little heart has a reason</p></div>
@@ -125,7 +139,12 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 <path d="M155 520 Q320 493 485 520" fill="none" stroke="#d89a91" stroke-width="2" opacity=".55"/>
 </svg>
 <div class="tree-tag">edit me — why today is special ♡</div><div class="tree-caption">a little love, in every leaf</div>
-<button class="soft" onclick="go(3)">discover the little reasons ↓</button>
+<button class="soft" onclick="go(3)">see our little memories ↓</button>
+</section>
+<section class="slide" id="polaroids">
+<div class="photo-heading"><div class="kicker">little moments, kept forever</div><h2>Captured with love</h2><p>a few memories hanging just for you ♡</p></div>
+<div class="photo-string" id="photoGallery"><div class="photo-empty">Your Polaroid memories will appear here.<br><a href="upload.html">Add your favourite photos ↗</a></div></div>
+<div class="photo-actions"><a class="soft" href="upload.html" style="text-decoration:none">add / change photos ↗</a><button class="soft" onclick="go(4)">discover the little reasons ↓</button></div>
 </section>
 <section class="slide" id="reasons">
 <div class="kicker">a few reasons, out of many</div><h2>Little things I adore</h2><div class="reason-title">four tiny notes, just for you</div>
@@ -150,11 +169,12 @@ h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
 <div id="modal" onclick="if(event.target===this)closeLetter()"><article class="letter-card"><button class="close" onclick="closeLetter()" aria-label="Close">×</button><h3>A little note for you</h3><p>Some people make life feel softer and brighter just by being themselves. You are one of those people. I hope you always find reasons to smile, courage for every new beginning, and people who remind you how special you are.</p><p>Never stop being you. There is so much beautiful life waiting ahead.</p><p style="font:26px 'Parisienne',cursive;color:#c45d7c">With love, always ♡</p></article></div>
 <div id="counter">01 / 05</div><div id="progress" aria-label="Slide navigation"></div><div id="nav"><button class="navbtn" id="prev" onclick="go(index-1)" aria-label="Previous slide">←</button><button class="navbtn" id="next" onclick="go(index+1)" aria-label="Next slide">→</button></div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const ids=['intro','titleSlide','treeSlide','reasons','ending'];let index=0;
+const ids=['intro','titleSlide','treeSlide','polaroids','reasons','ending'];let index=0;
 const progress=document.getElementById('progress');
 ids.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.setAttribute('aria-label','Go to slide '+(i+1));b.onclick=()=>go(i);progress.appendChild(b)});
-function go(n){index=Math.max(0,Math.min(ids.length-1,n));ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===index));[...progress.children].forEach((d,i)=>d.classList.toggle('active',i===index));document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / 05';document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===ids.length-1;if(index===2)growTree();if(index===4)burst(12)}
+function go(n){index=Math.max(0,Math.min(ids.length-1,n));ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===index));[...progress.children].forEach((d,i)=>d.classList.toggle('active',i===index));document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / 06';document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===ids.length-1;if(index===2)growTree();if(index===3)loadGallery();if(index===5)burst(12)}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1);if(e.key==='Escape')closeLetter()});
 function heartPath(x,y,s){return 'M '+x+' '+(y+s*.28)+' C '+(x-s*.7)+' '+(y-s*.2)+' '+(x-s*.58)+' '+(y-s*.72)+' '+x+' '+(y-s*.32)+' C '+(x+s*.58)+' '+(y-s*.72)+' '+(x+s*.7)+' '+(y-s*.2)+' '+x+' '+(y+s*.28)+' Z'}
 function buildTree(){
@@ -166,7 +186,8 @@ while(pts.length<520&&tries<20000){tries++;const x=rand()*2.55-1.275,y=rand()*2.
 pts.sort((a,b)=>a.y-b.y);
 pts.forEach((p,i)=>{const x=320+p.x*150,y=210-p.y*142,s=5.4+rand()*6.8;const el=document.createElementNS(ns,'path');el.setAttribute('d',heartPath(x,y,s));el.setAttribute('fill',['url(#pinkHeart)','url(#peachHeart)','url(#lightHeart)'][Math.floor(rand()*3)]);el.setAttribute('filter','url(#heartShadow)');el.setAttribute('class','canopy-heart');el.style.animationDelay=(Math.min(.9,i/520*.9)+rand()*.12)+'s';el.style.opacity=String(.88+rand()*.12);g.appendChild(el)});
 }let treeBuilt=false;function growTree(){if(treeBuilt)return;treeBuilt=true;buildTree()}
-let giftOpened=false;function openGift(){if(giftOpened)return;giftOpened=true;document.getElementById('gift').classList.add('open');setTimeout(()=>{go(1);burst(26)},750)}
+let giftOpened=false;const SUPABASE_URL='https://macsqcheuszjsgubtctf.supabase.co';const SUPABASE_KEY='sb_publishable_Di2jSAvX-Azfx8eRdySPXg_95uCzcbz';let supaClient=null;function storageClient(){if(!supaClient&&window.supabase)supaClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return supaClient}async function loadGallery(){const gallery=document.getElementById('photoGallery');try{const client=storageClient();if(!client)return;const {data,error}=await client.storage.from('her-photos').list('',{limit:30,sortBy:{column:'created_at',order:'asc'}});if(error)throw error;const photos=(data||[]).filter(f=>f.name&&!f.name.startsWith('.'));if(!photos.length){gallery.innerHTML='<div class="photo-empty">Your Polaroid memories will appear here.<br><a href="upload.html">Add your favourite photos ↗</a></div>';return}gallery.innerHTML='';photos.forEach((f,i)=>{const url=client.storage.from('her-photos').getPublicUrl(f.name).data.publicUrl;const fig=document.createElement('figure');fig.className='polaroid';fig.style.setProperty('--tilt',((i%2?1:-1)*(2+(i%3)))+'deg');const img=document.createElement('img');img.src=url;img.alt='Birthday memory '+(i+1);const cap=document.createElement('figcaption');cap.textContent=f.name.replace(/^[0-9]+-/,'').replace(/\.[^.]+$/,'').replace(/[-_]/g,' ')||'a lovely memory';fig.append(img,cap);gallery.append(fig)})}catch(e){gallery.innerHTML='<div class="photo-empty">Photos could not be loaded right now. <a href="upload.html">Open the photo uploader ↗</a></div>'}}
+function openGift(){if(giftOpened)return;giftOpened=true;document.getElementById('gift').classList.add('open');setTimeout(()=>{go(1);burst(26)},750)}
 document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 const more=['Your laugh is the kind that makes everyone else smile.','You notice the little things that matter.','You bring your own kind of magic everywhere.','You deserve all the good things coming your way.','You make memories feel like treasures.','You have a beautiful way of being you.'];
 let mi=0;function anotherReason(){const grid=document.getElementById('reasonGrid');const notes=[...grid.children];const next=more[mi++%more.length];const first=notes.shift();grid.appendChild(first);first.innerHTML='<div><small>a little more</small>'+next+'</div>';first.style.transform='rotate('+(Math.random()*4-2)+'deg)';}
