@@ -1,54 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f3">
-<title>For Her 💗 | Happy Birthday</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9d9d0">
+<title>For you, with love ♡</title>
 <style>
-:root{--pink:#ff7895;--deep:#d94c78;--ink:#603b4b;--cream:#fff8f5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-button{font:inherit}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:42px 20px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff 0,#fff0f3 48%,#ffe1e9 100%)}
-.hero-inner{position:relative;z-index:2;max-width:720px}.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#c46b86}.hero h1{font-size:clamp(48px,10vw,94px);line-height:.98;margin:18px 0;color:#bd5477;font-weight:500}.hero p{font-size:clamp(16px,3vw,21px);line-height:1.7;max-width:510px;margin:20px auto;color:#866171}.cta{border:0;border-radius:999px;padding:15px 27px;background:var(--deep);color:white;box-shadow:0 10px 24px #d94c7838;cursor:pointer;transition:.25s}.cta:hover{transform:translateY(-3px);box-shadow:0 14px 28px #d94c784a}
-.float{position:absolute;opacity:.65;animation:drift 8s ease-in-out infinite;pointer-events:none}.float:nth-child(2n){animation-delay:-3s}@keyframes drift{0%,100%{transform:translateY(15px) rotate(-12deg)}50%{transform:translateY(-25px) rotate(12deg)}}
-section{padding:82px 20px}.section-title{text-align:center;font-size:clamp(32px,6vw,48px);font-weight:500;color:#bd5477;margin:0 0 12px}.sub{text-align:center;color:#987487;font:14px Arial,sans-serif;letter-spacing:.5px;margin:0 auto 38px}
-.tree-wrap{max-width:760px;margin:auto;text-align:center}.tree{width:min(88vw,480px);height:auto;filter:drop-shadow(0 12px 20px #d98ba52b)}.tree-note{font-size:18px;line-height:1.8;max-width:560px;margin:18px auto;color:#805c6b}
-.memories{background:#fff0f3}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:950px;margin:auto}.memory{background:#fff;border:1px solid #f7dce5;padding:12px;border-radius:18px;box-shadow:0 12px 30px #9f597012;transform:rotate(var(--tilt));transition:.25s}.memory:hover{transform:translateY(-7px) rotate(0)}.photo{height:220px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd8e2,#f7b8cb 55%,#fce8d9);color:#fff;font:12px Arial,sans-serif;letter-spacing:1px;text-align:center;padding:15px}.memory:nth-child(2) .photo{background:linear-gradient(145deg,#f8d9e8,#c9c5ef)}.memory:nth-child(3) .photo{background:linear-gradient(145deg,#f9d7bd,#f4a9b9)}.memory h3{text-align:center;font-size:21px;font-weight:500;margin:15px 0 5px}.memory p{text-align:center;font:13px Arial,sans-serif;color:#a17d8c;margin:0 0 8px}
-.note-section{text-align:center}.letter{max-width:680px;margin:auto;background:#fff;border:1px solid #f4dce4;border-radius:22px;padding:clamp(25px,6vw,50px);box-shadow:0 18px 50px #9f597012;font-size:19px;line-height:1.9;color:#795768}.letter .signature{color:#c45d7e;font-style:italic;font-size:25px;margin-top:22px}
-.surprise{background:linear-gradient(145deg,#ffe5ec,#fff7f2);text-align:center}.surprise-box{max-width:600px;margin:auto}.surprise-msg{min-height:65px;margin:24px auto 0;font-size:22px;line-height:1.6;color:#bd5477}.heart{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
-footer{text-align:center;padding:30px 15px;color:#a77c8c;font:12px Arial,sans-serif;letter-spacing:1px}
-@media(max-width:700px){.cards{grid-template-columns:1fr;max-width:390px}.memory{transform:none}.photo{height:250px}section{padding:65px 18px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Parisienne&display=swap');
+:root{--ink:#684c50;--rose:#dc6388;--peach:#f8d8ce;--paper:#fff8f2;--gold:#efb85d;--muted:#a77e7d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#f8d9d0}
+button{font:inherit}button:focus-visible{outline:3px solid #b44c75;outline-offset:4px}
+#scene{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff9ee 0%,#fbe4d8 48%,#f3c9c4 100%)}
+#glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#fff8e5aa,transparent 62%);z-index:0}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.slide{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 24px 76px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.985);transition:opacity .85s ease,transform .95s cubic-bezier(.2,.75,.2,1),visibility .85s;overflow:auto}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#b47c80;font-weight:600}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(54px,11vw,112px);line-height:.94;margin:22px 0 15px;color:#fff8ef;text-shadow:0 4px 30px #a8325a55,0 1px 1px #a8325a}
+h2{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0;color:#9b5967}
+.lede{font:clamp(14px,2vw,17px)/1.8 'DM Sans',sans-serif;color:#946f71;max-width:520px}
+.primary,.soft,.tiny{border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.primary{background:linear-gradient(135deg,#e77c98,#c84e79);color:white;border-radius:999px;padding:14px 25px;box-shadow:0 12px 28px #bb557244;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px #bb557255}
+.soft{background:#fffaf4e8;color:#98646e;border:1px solid #f1d7cd;border-radius:999px;padding:11px 20px;font-size:11px;letter-spacing:1px;box-shadow:0 7px 20px #a66c6214}
+.soft:hover{transform:translateY(-2px);background:#fff}
+.tiny{background:#f0b954;color:#6d4b38;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:1px;box-shadow:0 5px 13px #bb864333}
+.tiny:hover{transform:translateY(-2px)}
+#intro{background:radial-gradient(circle at 50% 45%,#fffdf6 0,#fce9e1 42%,#f5d1ca 100%)}
+.big-heart{width:clamp(105px,18vw,170px);height:clamp(105px,18vw,170px);display:grid;place-items:center;margin:0 auto 30px;position:relative;animation:heartBeat 2.2s ease-in-out infinite;filter:drop-shadow(0 12px 25px #e26b8a66)}
+.big-heart:before{content:'♥';font-size:clamp(110px,20vw,190px);line-height:1;background:linear-gradient(145deg,#ff9eae 4%,#e85c86 52%,#bd3c6d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 16px #d94e7850}
+.big-heart:after{content:'';position:absolute;inset:20%;border-radius:50%;background:#fff5;filter:blur(14px)}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.09)}23%{transform:scale(1)}35%{transform:scale(1.05)}48%{transform:scale(1)}}
+#titleSlide{background:radial-gradient(ellipse at 50% 35%,#f67fa5 0,#df477c 46%,#a92761 100%)}
+#titleSlide:before{content:'';position:absolute;inset:12px;border:1px solid #ffd9e355;pointer-events:none}
+#titleSlide .kicker{color:#ffe3e8}#titleSlide .lede{color:#ffe3e9}
+.title-spark{position:absolute;color:#ffe9d7;font-size:20px;opacity:.7;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(30deg)}}
+.tree-slide{justify-content:flex-start;padding-top:6vh}
+.tree-heading{position:relative;z-index:3;margin-bottom:-10px}
+.tree-heading h2{font-size:clamp(28px,5vw,46px);color:#a65c70}
+.tree-heading p{font-size:12px;color:#aa8280;letter-spacing:1px}
+#heartTree{width:min(85vw,650px);height:min(68vh,570px);overflow:visible;filter:drop-shadow(0 16px 20px #a94f5d25);margin-top:-4px}
+.tree-base{fill:none;stroke:#8e5b4b;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.tree-branch{fill:none;stroke:#98634f;stroke-width:7;stroke-linecap:round}
+.canopy-heart{transform-box:fill-box;transform-origin:center;animation:leafIn 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes leafIn{from{opacity:0;transform:scale(.05) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.tree-caption{margin-top:-12px;font-family:'Parisienne',cursive;font-size:clamp(23px,4vw,34px);color:#bd6a7c}
+.tree-tag{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);z-index:4;background:#fffaf2eF;border:1px solid #efd6cd;border-radius:5px;padding:12px 18px;box-shadow:0 8px 24px #85515b20;font:italic 12px 'Playfair Display',serif;color:#80636a;white-space:nowrap}
+#reasons{justify-content:flex-start;padding-top:7vh}
+.reason-title{font:italic 13px 'Playfair Display',serif;color:#a06c70;letter-spacing:2px;margin:8px 0 24px}
+.reason-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:14px;width:min(850px,94vw);margin:0 auto 22px}
+.reason{min-height:120px;background:linear-gradient(145deg,#fff0bf,#f9dfa0);padding:18px 13px 13px;box-shadow:0 8px 15px #8e5c4820, inset 0 1px #fff9;border:1px solid #f3d48b;transform:rotate(var(--r));display:flex;align-items:center;justify-content:center;position:relative;font:italic 15px/1.5 'Playfair Display',serif;color:#7f6652;transition:transform .3s,box-shadow .3s}
+.reason:before{content:'';position:absolute;top:7px;left:50%;width:34px;height:9px;transform:translateX(-50%) rotate(-3deg);background:#fff9;box-shadow:0 1px 2px #a88a5a22}
+.reason:hover{transform:translateY(-7px) rotate(0);box-shadow:0 15px 24px #8e5c4830}
+.reason small{display:block;font:9px 'DM Sans',sans-serif;color:#b28d6b;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.reason-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.more-label{font:italic 13px 'Parisienne',cursive;color:#a66e78;margin:9px 0 4px}
+.envelope{width:140px;height:100px;position:relative;margin:12px auto 14px;cursor:pointer;filter:drop-shadow(0 10px 12px #a66c5630);transition:transform .3s}
+.envelope:hover{transform:translateY(-5px) scale(1.04)}
+.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#fff2d9,#f5d8a9);border:1px solid #e7c99a;border-radius:5px}
+.env-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-top:55px solid #eacb9c;transform-origin:top;transition:transform .6s;z-index:2}
+.env-heart{position:absolute;z-index:3;top:37px;left:56px;color:#cb6b7c;font-size:28px}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.env-word{position:absolute;z-index:4;bottom:13px;width:100%;font-size:9px;letter-spacing:2px;color:#a07c63}
+.wish-btn{margin-top:8px}
+.final-message{max-width:540px;background:#fffaf5ed;border:1px solid #f0d9ce;border-radius:8px;padding:22px 28px;box-shadow:0 12px 28px #95625a17;font:16px/1.8 'Playfair Display',serif;color:#86666a;margin:18px auto 8px}
+.final-message strong{font:26px 'Parisienne',cursive;color:#c45d7c}
+#modal{position:absolute;inset:0;z-index:20;background:#583c4b88;backdrop-filter:blur(8px);display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:.35s}
+#modal.show{opacity:1;visibility:visible}
+.letter-card{width:min(480px,92vw);background:linear-gradient(145deg,#fffaf4,#fff0e7);border:1px solid #f2d8ca;border-radius:9px;padding:34px 30px;box-shadow:0 25px 80px #3f263b44;transform:translateY(20px) rotate(-1deg);transition:.4s}
+#modal.show .letter-card{transform:translateY(0) rotate(0)}
+.letter-card h3{font:34px 'Parisienne',cursive;color:#c45d7c;margin:0 0 12px}
+.letter-card p{font:14px/1.9 'Playfair Display',serif;color:#80656a}
+.close{float:right;border:0;background:#f8e3dc;border-radius:50%;width:30px;height:30px;color:#95636d;cursor:pointer}
+#progress{position:absolute;z-index:10;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px}
+.dot{width:7px;height:7px;border:0;padding:0;border-radius:50%;background:#b88b8a66;cursor:pointer;transition:.3s}
+.dot.active{width:24px;border-radius:9px;background:#c35b7c}
+#nav{position:absolute;z-index:10;bottom:12px;right:18px;display:flex;gap:8px}
+.navbtn{width:38px;height:38px;border:1px solid #fff9;background:#fff9;border-radius:50%;color:#a05c70;cursor:pointer;box-shadow:0 5px 16px #895a5415}
+.navbtn:disabled{opacity:.25;cursor:default}
+#counter{position:absolute;z-index:10;bottom:24px;left:20px;font-size:10px;letter-spacing:2px;color:#9f7778}
+#confetti{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.conf{position:absolute;top:-20px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+@media(max-width:650px){.slide{padding-left:18px;padding-right:18px}.tree-slide{padding-top:4vh}.tree-tag{top:50%;font-size:10px}.reason-grid{grid-template-columns:repeat(2,minmax(115px,1fr));gap:10px;width:min(420px,92vw)}.reason{min-height:102px;font-size:13px;padding:14px 9px}.reason-title{margin-bottom:16px}#reasons{padding-top:5vh}.tree-caption{margin-top:-20px}.tree-heading p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header class="hero" id="home">
-<div class="float" style="left:9%;top:14%;font-size:28px">♡</div><div class="float" style="right:12%;top:20%;font-size:35px">♥</div><div class="float" style="left:18%;bottom:16%;font-size:22px">✿</div><div class="float" style="right:18%;bottom:13%;font-size:27px">♡</div>
-<div class="hero-inner"><div class="eyebrow">A little page made with lots of love</div><h1>Happy<br>Birthday ♡</h1><p>Today is all about celebrating you, the little things that make you wonderful, and all the happiness you deserve.</p><button class="cta" onclick="document.getElementById('garden').scrollIntoView({behavior:'smooth'})">Open your surprise ↓</button></div>
-</header>
-<section id="garden"><h2 class="section-title">A garden just for you</h2><p class="sub">A little reminder that you make the world brighter</p>
-<div class="tree-wrap">
-<svg class="tree" viewBox="0 0 500 430" role="img" aria-label="A whimsical tree with a heart-shaped canopy of flowers">
-<defs><linearGradient id="trunk" x2="1"><stop stop-color="#9a654f"/><stop offset="1" stop-color="#d49a78"/></linearGradient></defs>
-<path d="M238 390 Q260 310 244 260 Q225 210 250 175 Q274 230 263 275 Q260 330 285 390Z" fill="url(#trunk)"/>
-<path d="M250 270 Q190 230 150 190 M257 245 Q310 200 350 165 M247 300 Q190 280 130 260" fill="none" stroke="#a66d5b" stroke-width="12" stroke-linecap="round"/>
-<path d="M250 205 C215 165 160 150 145 105 C128 55 190 30 250 83 C310 30 372 55 355 105 C340 150 285 165 250 205Z" fill="#f8c4d4" stroke="#e99ab4" stroke-width="3"/>
-<g fill="#fff4f7" stroke="#e58ba8" stroke-width="2"><circle cx="175" cy="100" r="16"/><circle cx="218" cy="70" r="13"/><circle cx="285" cy="70" r="16"/><circle cx="326" cy="104" r="14"/><circle cx="250" cy="130" r="18"/><circle cx="198" cy="143" r="12"/><circle cx="302" cy="145" r="12"/></g>
-<g fill="#e56d91"><path d="M175 80 l5 13 14 1-11 9 3 14-11-8-12 8 4-14-11-9 14-1z"/><path d="M326 85 l4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1z"/><path d="M250 108 l5 12 13 1-10 8 3 12-11-7-10 7 3-12-10-8 13-1z"/></g>
-<g fill="#f2a4ba"><circle cx="150" cy="125" r="6"/><circle cx="350" cy="125" r="6"/><circle cx="220" cy="112" r="6"/><circle cx="285" cy="112" r="6"/><circle cx="250" cy="48" r="6"/></g>
-<path d="M150 390 Q250 365 350 390" fill="none" stroke="#d9a0ad" stroke-width="3" stroke-linecap="round"/>
+<main id="scene"><div id="glow"></div><canvas id="dust"></canvas><div id="confetti"></div>
+<section class="slide active" id="intro">
+<div class="big-heart" aria-hidden="true"></div><div class="kicker">a little surprise is waiting</div>
+<p class="lede">Something lovely has been made just for you.</p><button class="primary" onclick="go(1)">tap the heart ♡</button>
+</section>
+<section class="slide" id="titleSlide">
+<span class="title-spark" style="top:16%;left:16%">✦</span><span class="title-spark" style="top:27%;right:17%;animation-delay:-1s">✧</span><span class="title-spark" style="bottom:22%;left:23%;animation-delay:-2s">✦</span><span class="title-spark" style="bottom:18%;right:20%">♡</span>
+<div class="kicker">today is all about you</div><h1>Happy<br>Birthday</h1><p class="lede">May your day be as beautiful, warm, and unforgettable as you are.</p><button class="soft" onclick="go(2)">a little something for you ↓</button>
+</section>
+<section class="slide tree-slide" id="treeSlide">
+<div class="tree-heading"><div class="kicker">grown from a thousand little wishes</div><h2>A heart full of love</h2><p>every little heart has a reason</p></div>
+<svg id="heartTree" viewBox="0 0 640 550" role="img" aria-label="A tree with a canopy shaped like a heart and made of hundreds of glossy hearts">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#704638"/><stop offset=".5" stop-color="#b57b5c"/><stop offset="1" stop-color="#80503f"/></linearGradient>
+<radialGradient id="pinkHeart" cx="30%" cy="22%"><stop stop-color="#ffd6dc"/><stop offset=".35" stop-color="#ff91aa"/><stop offset="1" stop-color="#d83e72"/></radialGradient>
+<radialGradient id="peachHeart" cx="28%" cy="20%"><stop stop-color="#fff0c9"/><stop offset=".38" stop-color="#ffbf76"/><stop offset="1" stop-color="#ed795c"/></radialGradient>
+<radialGradient id="lightHeart" cx="25%" cy="20%"><stop stop-color="#fff5f0"/><stop offset=".45" stop-color="#ffc1ce"/><stop offset="1" stop-color="#ec6d91"/></radialGradient>
+<filter id="heartShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur"/><feOffset dy="2" result="off"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path class="tree-base" d="M305 520 C310 448 321 402 311 345 C300 292 312 254 320 228 C331 273 349 309 337 366 C326 430 352 477 360 520" stroke="url(#wood)"/>
+<path class="tree-branch" d="M318 355 C270 308 220 273 183 232 M329 325 C380 280 420 243 456 207 M312 400 C266 375 226 359 188 350 M338 389 C384 353 415 337 456 326"/>
+<g id="canopy"></g>
+<path d="M155 520 Q320 493 485 520" fill="none" stroke="#d89a91" stroke-width="2" opacity=".55"/>
 </svg>
-<p class="tree-note">May your year bloom with beautiful moments, kind people, unexpected adventures, and a thousand reasons to smile. 🌷</p></div></section>
-<section class="memories" id="memories"><h2 class="section-title">Little memory lane</h2><p class="sub">Three spaces for moments worth keeping</p>
-<div class="cards">
-<article class="memory" style="--tilt:-2deg"><div class="photo">YOUR PHOTO GOES HERE<br>♡</div><h3>That lovely moment</h3><p>A memory to keep close</p></article>
-<article class="memory" style="--tilt:1.5deg"><div class="photo">YOUR PHOTO GOES HERE<br>✿</div><h3>Our favourite smiles</h3><p>The happiest little snapshots</p></article>
-<article class="memory" style="--tilt:-1deg"><div class="photo">YOUR PHOTO GOES HERE<br>♡</div><h3>More memories ahead</h3><p>And so many yet to make</p></article>
-</div></section>
-<section class="note-section"><h2 class="section-title">A note for you</h2><p class="sub">A few words from the heart</p><div class="letter">I hope you never forget how much light you bring into the lives around you. I hope this new chapter is gentle with you, full of laughter, exciting little surprises, and dreams that slowly become real. Keep being wonderfully you. You deserve every bit of happiness coming your way.<div class="signature">With lots of love ♡</div></div></section>
-<section class="surprise"><div class="surprise-box"><h2 class="section-title">One last little surprise</h2><p class="sub">Tap the button. It’s just for you.</p><button class="cta" onclick="reveal()">Make a wish ✨</button><div class="surprise-msg" id="surpriseMsg" aria-live="polite"></div></div></section>
-<footer>MADE WITH ♡ JUST FOR YOU · HAPPY BIRTHDAY</footer>
+<div class="tree-tag">edit me — why today is special ♡</div><div class="tree-caption">a little love, in every leaf</div>
+<button class="soft" onclick="go(3)">discover the little reasons ↓</button>
+</section>
+<section class="slide" id="reasons">
+<div class="kicker">a few reasons, out of many</div><h2>Little things I adore</h2><div class="reason-title">four tiny notes, just for you</div>
+<div class="reason-grid" id="reasonGrid">
+<div class="reason" style="--r:-2deg"><div><small>reason one</small>Your smile makes ordinary days brighter.</div></div>
+<div class="reason" style="--r:1.5deg"><div><small>reason two</small>You make little moments feel special.</div></div>
+<div class="reason" style="--r:-1deg"><div><small>reason three</small>Your kindness never goes unnoticed.</div></div>
+<div class="reason" style="--r:2deg"><div><small>reason four</small>The world is sweeter with you in it.</div></div>
+</div>
+<div class="reason-actions"><button class="tiny" onclick="anotherReason()">✦ another one</button></div>
+<div class="more-label">one more thing…</div>
+<div class="envelope" id="envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open your letter"><div class="env-body"></div><div class="env-flap"></div><div class="env-heart">♡</div><div class="env-word">OPEN</div></div>
+<button class="soft wish-btn" onclick="makeWish()">🌟 make a wish</button>
+</section>
+<section class="slide" id="ending">
+<div class="kicker">close your eyes and wish</div><h2>One wish for you</h2>
+<div class="final-message" id="wishMessage">May this new year bring you more joy than you can imagine, more reasons to laugh, and moments you wish could last forever.</div>
+<div style="font:30px 'Parisienne',cursive;color:#c45d7c;margin:12px 0">Happy Birthday ♡</div>
+<button class="primary" onclick="burst()">send a little sparkle ✨</button>
+<button class="soft" style="margin-top:12px" onclick="go(0)">watch it again ↺</button>
+</section>
+<div id="modal" onclick="if(event.target===this)closeLetter()"><article class="letter-card"><button class="close" onclick="closeLetter()" aria-label="Close">×</button><h3>A little note for you</h3><p>Some people make life feel softer and brighter just by being themselves. You are one of those people. I hope you always find reasons to smile, courage for every new beginning, and people who remind you how special you are.</p><p>Never stop being you. There is so much beautiful life waiting ahead.</p><p style="font:26px 'Parisienne',cursive;color:#c45d7c">With love, always ♡</p></article></div>
+<div id="counter">01 / 05</div><div id="progress" aria-label="Slide navigation"></div><div id="nav"><button class="navbtn" id="prev" onclick="go(index-1)" aria-label="Previous slide">←</button><button class="navbtn" id="next" onclick="go(index+1)" aria-label="Next slide">→</button></div>
+</main>
 <script>
-const messages=["May every wish you make find its way to you. ♡","You deserve a year as lovely as your heart. 🌸","Keep shining in your own beautiful way. ✨","Here’s to new memories, big smiles, and little magic. 💗"];
-function reveal(){const el=document.getElementById('surpriseMsg');el.textContent=messages[Math.floor(Math.random()*messages.length)];for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','✿'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.color=['#e56d91','#f0a3b9','#c47caa'][Math.floor(Math.random()*3)];h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6200)}}
+const ids=['intro','titleSlide','treeSlide','reasons','ending'];let index=0;
+const progress=document.getElementById('progress');
+ids.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.setAttribute('aria-label','Go to slide '+(i+1));b.onclick=()=>go(i);progress.appendChild(b)});
+function go(n){index=Math.max(0,Math.min(ids.length-1,n));ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===index));[...progress.children].forEach((d,i)=>d.classList.toggle('active',i===index));document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / 05';document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===ids.length-1;if(index===2)growTree();if(index===4)burst(12)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1);if(e.key==='Escape')closeLetter()});
+function heartPath(x,y,s){return 'M '+x+' '+(y+s*.28)+' C '+(x-s*.7)+' '+(y-s*.2)+' '+(x-s*.58)+' '+(y-s*.72)+' '+x+' '+(y-s*.32)+' C '+(x+s*.58)+' '+(y-s*.72)+' '+(x+s*.7)+' '+(y-s*.2)+' '+x+' '+(y+s*.28)+' Z'}
+function buildTree(){const g=document.getElementById('canopy');const ns='http://www.w3.org/2000/svg';let seed=19;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};for(let i=0;i<265;i++){const t=rand()*Math.PI*2;let x=320+205*Math.pow(Math.sin(t),3);let y=194-(130*Math.cos(t)-52*Math.cos(2*t)-24*Math.cos(3*t)-12*Math.cos(4*t));x+=(rand()-.5)*32;y+=(rand()-.5)*28;if(y>290)continue;const s=8+rand()*12;const p=document.createElementNS(ns,'path');p.setAttribute('d',heartPath(x,y,s));p.setAttribute('fill',['url(#pinkHeart)','url(#peachHeart)','url(#lightHeart)'][Math.floor(rand()*3)]);p.setAttribute('filter','url(#heartShadow)');p.setAttribute('class','canopy-heart');p.style.animationDelay=(rand()*.9)+'s';p.style.transformBox='fill-box';p.style.transformOrigin='center';g.appendChild(p)}}
+let treeBuilt=false;function growTree(){if(treeBuilt)return;treeBuilt=true;buildTree()}
+const more=['Your laugh is the kind that makes everyone else smile.','You notice the little things that matter.','You bring your own kind of magic everywhere.','You deserve all the good things coming your way.','You make memories feel like treasures.','You have a beautiful way of being you.'];
+let mi=0;function anotherReason(){const grid=document.getElementById('reasonGrid');const notes=[...grid.children];const next=more[mi++%more.length];const first=notes.shift();grid.appendChild(first);first.innerHTML='<div><small>a little more</small>'+next+'</div>';first.style.transform='rotate('+(Math.random()*4-2)+'deg)';}
+function openLetter(){document.getElementById('envelope').classList.add('open');document.getElementById('modal').classList.add('show')}function closeLetter(){document.getElementById('modal').classList.remove('show')}
+function makeWish(){go(4);document.getElementById('wishMessage').textContent='May every quiet wish in your heart find its way into the world. May your days be full of warmth, wonder, and beautiful surprises. ♡';burst(35)}
+function burst(count=24){const holder=document.getElementById('confetti');const symbols=['♥','♡','✦','✿','•'];for(let i=0;i<count;i++){const s=document.createElement('span');s.className='conf';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*18)+'px';s.style.color=['#dc6388','#f0ad65','#fff7e7','#d88ba2'][Math.floor(Math.random()*4)];s.style.animationDuration=(3+Math.random()*3)+'s';s.style.animationDelay=(Math.random()*.8)+'s';holder.appendChild(s);setTimeout(()=>s.remove(),7000)}}
+const canvas=document.getElementById('dust'),ctx=canvas.getContext('2d');let particles=[];function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);particles=Array.from({length:Math.min(75,Math.floor(innerWidth/15))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,v:Math.random()*.28+.08,a:Math.random()*.45+.12}))}function tick(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of particles){p.y-=p.v;if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+p.a+')';ctx.fill()}requestAnimationFrame(tick)}addEventListener('resize',resize);resize();tick();go(0);
 </script>
 </body></html>
