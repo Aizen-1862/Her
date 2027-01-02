@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8d9d0">
+<title>SIS — Photo Studio ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Parisienne&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#fffaf3,#f9e3dc 55%,#f1c9c4);font-family:'DM Sans',sans-serif;color:#76585d;padding:24px;display:flex;justify-content:center;align-items:flex-start}
+.wrap{width:min(720px,100%);margin:auto;background:#fffaf4ed;border:1px solid #efd8ce;border-radius:20px;padding:clamp(20px,4vw,38px);box-shadow:0 24px 70px #9d5f571c;text-align:center}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b47c80}.script{font:clamp(34px,7vw,52px) 'Parisienne',cursive;color:#c45d7c;margin:12px 0 4px}p{font-size:13px;line-height:1.75;color:#98777a;margin:8px auto 18px;max-width:530px}
+.section{margin:18px 0;padding:18px;background:#fff7f1;border:1px solid #f0ddd5;border-radius:15px;text-align:left}.section h2{font:21px 'Playfair Display',serif;color:#a65f70;margin:0 0 6px}.hint{font-size:11px;color:#ad8987;line-height:1.6;margin:0 0 12px}
+.field{width:100%;border:1px solid #ead5ce;background:#fffdf9;border-radius:12px;padding:13px 14px;color:#76585d;font:14px 'DM Sans',sans-serif;outline:none;margin:5px 0 10px}.field:focus{border-color:#d77e98;box-shadow:0 0 0 3px #d77e981c}
+.btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e77c98,#c84e79);color:white;padding:13px 20px;box-shadow:0 10px 24px #bb557233;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#fff;color:#a65f70;border:1px solid #efd8ce;box-shadow:none}
+.drop{display:block;margin:12px 0;border:1px dashed #d9a6ae;border-radius:14px;padding:22px 14px;background:#fffdf9;cursor:pointer;transition:.2s;text-align:center}.drop:hover{background:#fff0ed}.drop strong{display:block;font:20px 'Playfair Display',serif;color:#a65f70;margin-bottom:6px}.drop small{color:#aa8585;font-size:11px}
+input[type=file]{display:none}.status{min-height:20px;font-size:12px;color:#a05d71;margin:12px 0 2px}.back{display:inline-block;margin-top:16px;color:#b75b7b;text-decoration:none;font-size:12px}
+.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:16px}.preview-card{background:#fffdf8;padding:7px 7px 10px;border:1px solid #f0e6da;box-shadow:0 5px 13px #80594b18;border-radius:5px}.preview-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f3e6df;border-radius:2px}.preview-card input{width:100%;border:1px solid #efdfd8;border-radius:8px;padding:8px;margin-top:7px;font:11px 'DM Sans',sans-serif;color:#76585d;background:#fff}
+.note{font-size:10px;color:#b28d8b;margin:16px auto 0;max-width:550px;line-height:1.6}
+@media(max-width:480px){body{padding:12px}.wrap{border-radius:15px;padding:18px 14px}.section{padding:14px}.preview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="kicker">SIS · little memories studio</div>
+<h1 class="script">Make it personal ♡</h1>
+<p>Update the birthday name and give every Polaroid its own little caption. Your changes will show on the SIS website.</p>
+<section class="section">
+<h2>Name uploader</h2>
+<p class="hint">Set the birthday person's name. It appears beneath “Happy Birthday” on the title slide.</p>
+<input class="field" id="birthdayName" maxlength="36" placeholder="Birthday person's name" autocomplete="off">
+<button class="btn" id="saveName">Save birthday name ♡</button>
+<div class="status" id="nameStatus" role="status"></div>
+</section>
+<section class="section">
+<h2>Polaroid photo uploader</h2>
+<p class="hint">Choose photos, then add a separate caption under each Polaroid.</p>
+<label class="drop" for="photos"><strong>＋ Choose photos</strong><small>JPG, PNG, WEBP or GIF · up to 5 MB each</small></label>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<div class="preview" id="preview"></div>
+<button class="btn" id="upload" disabled>Upload memories ♡</button>
+<button class="btn secondary" id="clearAll" type="button" style="margin:10px 0 0;border-color:#dca2a8;color:#a64e68">Clear all photos &amp; saved names</button>
+<div class="status" id="status" role="status">Select photos to begin.</div>
+<div class="hint" style="margin:8px 0 0;color:#b06b78">This permanently removes every uploaded Polaroid photo, its captions, and the saved birthday name.</div>
+</section>
+<a class="back" href="./">← Back to SIS</a>
+<div class="note">The gallery and name settings are public so the birthday site can display them. Anyone with the uploader link can change the name or captions and add photos. Upload only pictures you're comfortable sharing publicly.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://macsqcheuszjsgubtctf.supabase.co';
+const KEY='sb_publishable_Di2jSAvX-Azfx8eRdySPXg_95uCzcbz';
+const client=window.supabase.createClient(SUPABASE_URL,KEY);
+const nameField=document.getElementById('birthdayName'),nameStatus=document.getElementById('nameStatus');
+async function loadSettings(){const {data,error}=await client.from('sis_site_settings').select('birthday_name').eq('id','main').maybeSingle();if(!error&&data?.birthday_name)nameField.value=data.birthday_name}
+loadSettings();
+document.getElementById('saveName').addEventListener('click',async()=>{const name=nameField.value.trim();if(!name){nameStatus.textContent='Please enter a name first.';return}const button=document.getElementById('saveName');button.disabled=true;nameStatus.textContent='Saving…';try{const {error}=await client.from('sis_site_settings').upsert({id:'main',birthday_name:name,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;nameStatus.textContent='Birthday name saved! Refresh SIS to see it. ♡'}catch(e){nameStatus.textContent='Could not save: '+e.message}finally{button.disabled=false}});
+const picker=document.getElementById('photos'),uploadButton=document.getElementById('upload'),status=document.getElementById('status'),preview=document.getElementById('preview');
+let selected=[];
+picker.addEventListener('change',()=>{selected=[...picker.files];preview.innerHTML='';selected.forEach((file,i)=>{const card=document.createElement('div');card.className='preview-card';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Selected photo '+(i+1);const input=document.createElement('input');input.type='text';input.maxLength=32;input.placeholder='Polaroid caption';input.value=file.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ').slice(0,32);input.dataset.index=i;card.append(img,input);preview.append(card)});uploadButton.disabled=!selected.length;status.textContent=selected.length?selected.length+' photo(s) selected. Add captions and upload.':'Select photos to begin.'});
+document.getElementById('clearAll').addEventListener('click',async()=>{
+ const button=document.getElementById('clearAll');
+ if(!window.confirm('Permanently delete every uploaded photo, all captions, and the saved birthday name?'))return;
+ button.disabled=true;uploadButton.disabled=true;status.textContent='Clearing the gallery and saved name…';
+ try{
+  const {error:settingsError}=await client.from('sis_site_settings').upsert({id:'main',birthday_name:'',photo_captions:{},updated_at:new Date().toISOString()},{onConflict:'id'});
+  if(settingsError)throw new Error('Could not clear saved name/captions: '+settingsError.message);
+  let offset=0,removed=0;
+  while(true){
+   const {data,error}=await client.storage.from('sis-photos').list('',{limit:100,offset,sortBy:{column:'created_at',order:'asc'}});
+   if(error)throw new Error('Could not read photo list: '+error.message);
+   const files=(data||[]).filter(f=>f.name&&!f.name.startsWith('.'));
+   if(files.length){const {data:deleted,error:deleteError}=await client.storage.from('sis-photos').remove(files.map(f=>f.name));if(deleteError)throw new Error('Photo deletion failed: '+deleteError.message);removed+=(deleted||[]).length;}
+   if(!data||data.length<100)break;
+   offset+=data.length;
+  }
+  nameField.value='';picker.value='';selected=[];preview.innerHTML='';uploadButton.disabled=true;
+  status.textContent='Cleared saved name and captions, and deleted '+removed+' photo(s). Refresh SIS. ♡';nameStatus.textContent='Saved birthday name cleared.';
+ }catch(e){status.textContent='Clear incomplete: '+e.message+' Please retry.';}
+ finally{button.disabled=false;uploadButton.disabled=!selected.length;}
+});
+uploadButton.addEventListener('click',async()=>{if(!selected.length)return;uploadButton.disabled=true;status.textContent='Uploading your memories…';let done=0;const captions={};try{for(let i=0;i<selected.length;i++){const file=selected[i];if(file.size>5*1024*1024)throw new Error(file.name+' is larger than 5 MB.');if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error(file.name+' is not a supported image.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-memory.'+ext;const {error}=await client.storage.from('sis-photos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;const caption=preview.querySelector('input[data-index="'+i+'"]').value.trim();captions[path]=caption||'a lovely memory';done++}const {data:old}=await client.from('sis_site_settings').select('photo_captions').eq('id','main').maybeSingle();const merged={...(old?.photo_captions||{}),...captions};const {error:saveError}=await client.from('sis_site_settings').upsert({id:'main',photo_captions:merged,updated_at:new Date().toISOString()},{onConflict:'id'});if(saveError)throw saveError;status.textContent=done+' photo(s) uploaded with captions. Refresh the Polaroid slide on SIS. ♡';picker.value='';preview.innerHTML='';selected=[];}catch(e){status.textContent='Upload stopped: '+e.message+' ('+done+' uploaded so far).'}finally{uploadButton.disabled=!selected.length}});
+</script></body></html>
